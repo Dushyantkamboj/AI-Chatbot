@@ -54,7 +54,9 @@ export default function App() {
     'You are an intelligent, helpful, and friendly AI assistant powered by Groq. Format your responses with markdown, code snippets, and clear explanations when helpful.'
   );
   const [dbConnected, setDbConnected] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth > 768 : true
+  );
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
   const messagesEndRef = useRef(null);
@@ -122,6 +124,9 @@ export default function App() {
         setMessages(data.conversation.messages || []);
         if (data.conversation.model) setSelectedModel(data.conversation.model);
         if (data.conversation.systemPrompt) setSystemPrompt(data.conversation.systemPrompt);
+        if (window.innerWidth <= 768) {
+          setSidebarOpen(false);
+        }
       }
     } catch (err) {
       console.error('Failed to load conversation:', err);
@@ -133,6 +138,9 @@ export default function App() {
     setActiveConversationId(null);
     setMessages([]);
     setInput('');
+    if (window.innerWidth <= 768) {
+      setSidebarOpen(false);
+    }
   };
 
   const handleDeleteConversation = async (id) => {
@@ -281,6 +289,14 @@ export default function App() {
 
   return (
     <div className="app-container">
+      {sidebarOpen && (
+        <div
+          className="sidebar-backdrop"
+          onClick={() => setSidebarOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       <Sidebar
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}

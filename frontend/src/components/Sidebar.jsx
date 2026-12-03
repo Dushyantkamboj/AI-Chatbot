@@ -23,7 +23,12 @@ export default function Sidebar({
             <span className="brand-title">Groq MERN AI</span>
           </div>
           {onClose && (
-            <button className="icon-btn" onClick={onClose} style={{ display: 'none' }}>
+            <button
+              className="icon-btn sidebar-close-btn"
+              onClick={onClose}
+              title="Close sidebar"
+              aria-label="Close sidebar"
+            >
               <X size={16} />
             </button>
           )}
